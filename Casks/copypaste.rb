@@ -17,8 +17,8 @@
 # this lives in our own tap, where no such audit runs.
 
 cask "copypaste" do
-  version "0.1.4"
-  sha256 "4f284355b1d0160b762065a736d7bc338a9b5facb855144c07962a2bffd80c3e"
+  version "0.1.5"
+  sha256 "ce79fc76bf9016701d0765bed2361c7047e62c819908931d861f7eb269fc34ea"
 
   url "https://github.com/dmytro-yevs/copypaste/releases/download/v#{version}/CopyPaste-v#{version}-macos-arm64.dmg"
   name "CopyPaste"
