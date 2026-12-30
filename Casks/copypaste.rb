@@ -17,13 +17,13 @@
 # this lives in our own tap, where no such audit runs.
 
 cask "copypaste" do
-  version "0.1.7"
-  sha256 "9a87c9ddace0c2b5edd732267c806c33dabd460eed00dcf6f4147994b9934207"
+  version "0.1.8"
+  sha256 "d3c7ed1eaa26dd6ac7be5208cb3ed738c9a9abd874361101f3870bbe3034f1b9"
 
   url "https://github.com/dmytro-yevs/copypaste/releases/download/v#{version}/CopyPaste-v#{version}-macos-arm64.dmg"
   name "CopyPaste"
   desc "Encrypted clipboard manager with local history and peer sync"
-  homepage "https://github.com/dmytro-yevs/copypaste"
+  homepage "https://dmytro-yevs.github.io/copypaste/"
 
   livecheck do
     url :url
@@ -42,6 +42,10 @@ cask "copypaste" do
   auto_updates false
 
   app "CopyPaste.app"
+  # The command-line tool in the bundle. Every desktop names it copypaste-cli,
+  # because `copypaste` is the app itself on Linux and Windows. When the
+  # copypaste-cli formula already owns this link, Homebrew leaves it in place.
+  binary "#{appdir}/CopyPaste.app/Contents/MacOS/copypaste-cli"
 
   # ---------------------------------------------------------------------------
   # Quarantine, and the signature
@@ -122,6 +126,7 @@ cask "copypaste" do
         args:         [
           "-c",
           "/usr/bin/security delete-generic-password -s com.copypaste.daemon -a device-secret-key >/dev/null 2>&1; " \
+          "/usr/bin/security delete-generic-password -s com.copypaste.daemon -a device-secret-key-v2 >/dev/null 2>&1; " \
           "/usr/bin/tccutil reset All com.copypaste.app >/dev/null 2>&1; exit 0",
         ],
         must_succeed: false,
@@ -148,7 +153,7 @@ cask "copypaste" do
     CopyPaste requests Accessibility only when auto-paste is enabled. Clipboard
     capture, history, pairing, and ordinary copy continue to work without it.
 
-    The command-line tool is a separate formula:
-      brew install dmytro-yevs/copypaste/copypaste-cli
+    The command-line tool is linked as copypaste-cli and works while the app
+    is running.
   EOS
 end
